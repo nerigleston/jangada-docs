@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "jangada-ai",
+  "description": "Camada fina e multi-provider para LLMs em Python (PyPI jangada-ai) e TypeScript (npm jangada-ai): complete, stream, parse com Pydantic, tools, agentes, MCP, A2A, RAG, evals e observabilidade.",
+  "folders": ["docs", "examples"],
+  "excludeFiles": ["llms-full.txt"],
+  "rules": [
+    "Instale com pip install \"jangada-ai[<provider>]\" (ex.: jangada-ai[openai]); o pacote importa como jangada_ai.",
+    "Crie o cliente com LLM(\"<provider>\", \"<modelo>\"), por exemplo LLM(\"openai\", \"gpt-5.5\"); a chave vem da variável de ambiente do provider.",
+    "Use llm.complete() para texto, llm.stream() para streaming e llm.parse(prompt, ModeloPydantic) para saída estruturada; cada um tem versão async com prefixo a (acomplete, astream, aparse).",
+    "Para trocar de provider mude só o primeiro argumento do LLM; não chame o SDK do provider direto.",
+    "No TypeScript o pacote npm também se chama jangada-ai e a API é a mesma em camelCase: new LLM(\"openai\", \"gpt-5.5\")."
+  ]
+}
