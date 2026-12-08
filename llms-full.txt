@@ -6,6 +6,7 @@
 > único fetch. Instalação: pip install jangada-ai (importa-se como import jangada_ai).
 
 Pacote no PyPI: https://pypi.org/project/jangada-ai/ — índice curto em llms.txt.
+Desenvolvido e mantido por Neri Filho: https://nerifilho.com.br
 
 ---
 
