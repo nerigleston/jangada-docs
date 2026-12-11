@@ -258,6 +258,15 @@ const redator = new Agent(llm, { role: "Redator", goal: "escrever uma frase" });
 await new Squad([pesquisador, redator]).run("jangadas no Ceará");
 ```
 
+Agent Skills (`SKILL.md`) entram com `skills`; as pastas são lidas por
+`loadSkills()` de `jangada-ai/node` (veja [Agent Skills](skills.md)):
+
+```js
+import { loadSkills } from "jangada-ai/node";
+
+const fiscal = new Agent(llm, { role: "Assistente fiscal", skills: await loadSkills("./skills") });
+```
+
 `Flow` e `Graph` também existem. No `Graph`, a ligação entre nós é `connect()`
 (no Python é `then()`, que em JS tornaria o objeto "thenable").
 
@@ -4431,6 +4440,22 @@ O padrão (`None`) mantém o comportamento do provider. A tradução por provide
 está em [Tools](tools.md#uma-tool-call-por-vez-parallel_tool_calls); no Gemini,
 Bedrock e Ollama o parâmetro é descartado. O `run_agent` do MCP aceita o mesmo
 parâmetro.
+
+## Agent Skills (`skills=`)
+
+`skills=` dá ao agente pastas no formato [Agent Skills](https://agentskills.io/specification)
+(`SKILL.md` com `name`, `description` e instruções). O modelo vê só o nome e a
+descrição de cada skill e carrega as instruções com a tool `load_skill` quando
+precisa.
+
+```python
+from jangada_ai import LLM, Agent
+
+agente = Agent(LLM("openai", "gpt-4o-mini"), role="Assistente fiscal", skills="./skills")
+print(agente.run("Confira esta NF-e: item com CFOP 5102.").text)
+```
+
+Formato, regras de validação e uso sem o `Agent` em [Agent Skills](skills.md).
 
 ## Squad — vários agentes colaborando
 
